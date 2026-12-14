@@ -398,7 +398,9 @@
     if (s.doce) tags.push(`<span class="card__tag tag--doce">Doce</span>`);
     return `<article class="card reveal" data-id="${s.id}">
       <div class="card__tags">${tags.join("")}</div>
-      <svg class="card__pizza" viewBox="-205 -205 410 410" role="img" aria-label="Pizza ${s.nome}" data-lazy></svg>
+      ${RR.fotos[s.id]
+        ? `<img class="card__pizza card__photo" src="${RR.fotos[s.id]}" alt="Pizza ${s.nome}" loading="lazy" width="150" height="150">`
+        : `<svg class="card__pizza" viewBox="-205 -205 410 410" role="img" aria-label="Pizza ${s.nome}" data-lazy></svg>`}
       <div class="card__main">
         <h3>${s.nome}</h3>
         <p class="card__ing">${ingText(s)}</p>
@@ -425,7 +427,7 @@
       lazyObs.unobserve(svg);
     });
   }, { rootMargin: "300px" });
-  $$(".card__pizza", cardsEl).forEach(s => lazyObs.observe(s));
+  $$("svg.card__pizza", cardsEl).forEach(s => lazyObs.observe(s));
 
   cardsEl.addEventListener("click", e => {
     const card = e.target.closest(".card"); if (!card) return;

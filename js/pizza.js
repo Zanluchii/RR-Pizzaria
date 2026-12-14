@@ -173,28 +173,74 @@
       `<rect x="-1.6" y="-.6" width="3.2" height="1.2" rx=".6" fill="${r() > 0.5 ? "#3a1f14" : "#5b3424"}"/>` }
   };
 
-  /* ---------- distribui pontos sem empilhar demais ---------- */
-  function scatter(r, n, minD, R, side) {
-    const pts = [];
-    for (let i = 0; i < n; i++) {
-      let best = null;
-      for (let t = 0; t < 18; t++) {
-        const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * R;
-        const p = [Math.cos(a) * rr, Math.sin(a) * rr];
-        if (side) p[0] = side * (Math.abs(p[0]) + minD / 3 + 4);
-        const L = Math.hypot(p[0], p[1]);
-        if (L > R) { p[0] *= R / L; p[1] *= R / L; }
-        const ok = pts.every(q => (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 > minD * minD);
-        best = p;
-        if (ok) break;
-      }
-      pts.push(best);
+  /* ---------- distribui TODOS os ingredientes juntos ----------
+     Cada ingrediente recebe sua vez (rodízio) e cada peça procura o lugar
+     mais livre da pizza. Assim nenhum ingrediente fica escondido, mesmo
+     em sabores com 7 ou 8 ingredientes. */
+  function layout(r, keys, side) {
+    const R = 146;
+    const area = side ? Math.PI * R * R / 2 : Math.PI * R * R;
+    const minN = side ? 3 : 5;
+    const pieces = keys.filter(k => !D[k].sprinkle);
+    let need = 0;
+    const base = {};
+    pieces.forEach(k => {
+      base[k] = side ? D[k].n * 0.55 : D[k].n;
+      need += base[k] * Math.PI * (D[k].d * 0.5) ** 2;
+    });
+    const scale = Math.min(1, (area * 0.78) / (need || 1));
+    const count = {};
+    pieces.forEach(k => count[k] = Math.max(minN, Math.round(base[k] * scale)));
+
+    const placed = [], out = {};
+    keys.forEach(k => out[k] = []);
+    const cand = (pad) => {
+      const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * (R - pad);
+      const p = [Math.cos(a) * rr, Math.sin(a) * rr];
+      if (side) p[0] = side * (Math.abs(p[0]) + 5);
+      const L = Math.hypot(p[0], p[1]);
+      if (L > R - pad) { p[0] *= (R - pad) / L; p[1] *= (R - pad) / L; }
+      return p;
+    };
+    const maxN = Math.max(0, ...pieces.map(k => count[k]));
+    for (let i = 0; i < maxN; i++) {
+      pieces.forEach(k => {
+        if (i >= count[k]) return;
+        const ing = D[k], rad = ing.d * 0.42, pad = (ing.pad || 14);
+        let best = null, bestScore = -Infinity;
+        for (let t = 0; t < 34; t++) {
+          const p = cand(pad);
+          let score = Infinity;
+          for (const q of placed) {
+            const dd = Math.hypot(q[0] - p[0], q[1] - p[1]) - (q[2] + rad);
+            if (dd < score) score = dd;
+          }
+          if (score > bestScore) { bestScore = score; best = p; }
+          if (score > 6) break;
+        }
+        placed.push([best[0], best[1], rad]);
+        out[k].push(best);
+      });
     }
-    return pts;
+    // granulados (orégano, parmesão...) espalham por cima de tudo
+    keys.filter(k => D[k].sprinkle).forEach(k => {
+      const n = side ? Math.ceil(D[k].n * 0.55) : D[k].n;
+      for (let i = 0; i < n; i++) out[k].push(cand(8));
+    });
+    return out;
   }
+
+  /* camada: peças grandes e chatas embaixo, pequenas por cima */
+  const zOf = k => {
+    if (k === "azeite") return 0;
+    if (k === "leite_condensado") return 4;
+    const d = D[k].d;
+    return d >= 34 ? 1 : d >= 24 ? 2 : 3;
+  };
 
   /* ---------- base: massa, molho, queijo ---------- */
   function base(uid, r, a, b) {
+    const seed = Math.floor(r() * 900);
     const defs = `<defs>
       <radialGradient id="${uid}crust" cx="50%" cy="45%" r="55%">
         <stop offset="78%" stop-color="#f0b766"/><stop offset="90%" stop-color="#d98d3f"/><stop offset="100%" stop-color="#9d5620"/>
@@ -205,6 +251,24 @@
       <radialGradient id="${uid}cheese" cx="42%" cy="38%" r="65%">
         <stop offset="0%" stop-color="#fff1b8"/><stop offset="70%" stop-color="#fbd772"/><stop offset="100%" stop-color="#f0b846"/>
       </radialGradient>
+      <filter id="${uid}sh" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="1.2" dy="2.2" stdDeviation="1.6" flood-color="#4a2000" flood-opacity=".45"/>
+      </filter>
+      <filter id="${uid}tex" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="4" seed="${seed}"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .78  0 0 0 0 .45  0 0 0 0 .1  2.6 0 0 0 -1.32"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="${uid}grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed + 3}"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .85  1.4 0 0 0 -.62"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="${uid}char" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="${seed + 7}"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 .32  0 0 0 0 .14  0 0 0 0 .03  3 0 0 0 -1.55"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
       <clipPath id="${uid}L"><rect x="-210" y="-210" width="210" height="420"/></clipPath>
       <clipPath id="${uid}R"><rect x="0" y="-210" width="210" height="420"/></clipPath>
     </defs>`;
@@ -240,9 +304,12 @@
 
     return defs +
       `<g class="pz-layer pz-crust"><circle r="192" fill="#000" opacity=".25" transform="translate(6 10)"/>` +
-      `<circle r="190" fill="url(#${uid}crust)"/>${burns}<circle r="171" fill="#e8a556"/></g>` +
+      `<circle r="190" fill="url(#${uid}crust)"/><circle r="190" fill="#000" filter="url(#${uid}char)"/>${burns}` +
+      `<circle r="180" fill="none" stroke="#ffe0a8" stroke-width="7" opacity=".28"/><circle r="171" fill="#e2a052"/></g>` +
       `<g class="pz-layer pz-sauce">${sweetBase}${sauceLayer}</g>` +
-      `<g class="pz-layer pz-cheese"><path d="${smooth(cp)}" fill="url(#${uid}cheese)"/>${bubbles}</g>`;
+      `<g class="pz-layer pz-cheese"><path d="${smooth(cp)}" fill="url(#${uid}cheese)"/>` +
+      `<path d="${smooth(cp)}" fill="#000" filter="url(#${uid}tex)"/>${bubbles}` +
+      `<path d="${smooth(cp)}" fill="#000" filter="url(#${uid}grain)" opacity=".5"/></g>`;
   }
 
   let uidCounter = 0;
@@ -262,28 +329,29 @@
     let toppings = "", sprinkles = "";
     const halves = b ? [[a, -1], [b, 1]] : [[a, 0]];
 
+    const items = [];
     halves.forEach(([sabor, side]) => {
-      const list = sabor.ing.filter(k => k !== "mussarela" && D[k]);
-      // espalha primeiro as peças grandes, granulados por último
-      list.sort((x, y) => (D[x].sprinkle ? 1 : 0) - (D[y].sprinkle ? 1 : 0));
-      list.forEach((key, gi) => {
+      const keys = sabor.ing.filter(k => k !== "mussarela" && D[k]);
+      const pos = layout(rng(sabor.id + "|" + side), keys, side);
+      keys.forEach((key, gi) => {
         const ing = D[key];
         const rr = rng(sabor.id + key);
-        const R = 150 - (ing.pad || 16);
-        const pts = scatter(rr, side ? Math.ceil(ing.n * 0.62) : ing.n, ing.d, R, side);
-        const groupDelay = 0.75 + gi * 0.32;
+        const pts = pos[key];
+        const groupDelay = 0.75 + gi * 0.3;
         pts.forEach((p, i) => {
           const rot = Math.round(rr() * 360);
           const delay = animate ? (ing.sprinkle ? groupDelay + rr() * 0.5 : groupDelay + (i / pts.length) * 0.45 + rr() * 0.1) : 0;
           const cls = animate ? (ing.sprinkle ? "spr" : "drop") : "";
           const inner = `<g class="${cls}" style="animation-delay:${delay.toFixed(2)}s">${ing.draw(rr)}</g>`;
           const g = `<g transform="translate(${f(p[0])} ${f(p[1])}) rotate(${rot})" data-ing="${key}">${inner}</g>`;
-          if (ing.sprinkle) sprinkles += g; else toppings += g;
+          if (ing.sprinkle) sprinkles += g; else items.push([zOf(key), g]);
         });
       });
     });
+    items.sort((x, y) => x[0] - y[0]);
+    toppings = items.map(x => x[1]).join("");
 
-    html += `<g class="pz-toppings">${toppings}</g><g class="pz-sprinkles">${sprinkles}</g>`;
+    html += `<g class="pz-toppings" filter="url(#${uid}sh)">${toppings}</g><g class="pz-sprinkles">${sprinkles}</g>`;
     if (b) html += `<line x1="0" y1="-188" x2="0" y2="188" stroke="#5a2c0e" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`;
 
     el.classList.toggle("pz-animate", animate);

@@ -24,6 +24,13 @@ RR.config = {
   instagram: ""
 };
 
+/* Fotos reais das pizzas (opcional)
+   Coloque as fotos em img/pizzas/ e ligue aqui o sabor ao arquivo.
+   Ex.: calabresa: "img/pizzas/calabresa.jpg"
+   Sabores sem foto continuam com a pizza desenhada. */
+RR.fotos = {
+};
+
 /* Faixas de preço (como no cardápio impresso) */
 RR.tiers = {
   t61: { nome: "Tradicionais", grande: 61, big: 72, promo: true },

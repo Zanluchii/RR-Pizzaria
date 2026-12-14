@@ -439,7 +439,7 @@ section { position: relative; }
 .picker__list li button.is-on { background: rgba(255, 138, 61, .14); }
 .picker__list li button > span:first-child { flex: 1; min-width: 0; }
 .picker__list .pl-name { font-weight: 600; }
-.picker__list .pl-ing { display: block; font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picker__list .pl-ing { display: block; font-size: .78rem; color: var(--muted); line-height: 1.4; margin-top: .1rem; }
 .picker__list .pl-price { font-weight: 700; color: var(--gold); white-space: nowrap; font-size: .9rem; }
 .picker__list .pl-group { font-family: var(--hand); font-size: 1.25rem; color: var(--ember); padding: .6rem .8rem .1rem; }
 
@@ -492,6 +492,7 @@ section { position: relative; }
   transition: transform .8s var(--ease);
   filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .5));
 }
+.card__photo { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px #3a2416, 0 14px 24px -8px rgba(0,0,0,.7); }
 .card:hover .card__pizza { transform: rotate(40deg) scale(1.06); }
 .card__tag {
   position: absolute; top: .9rem; left: .9rem;
