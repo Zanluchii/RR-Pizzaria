@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RR Delivery Pizzaria · Pizza no forno à lenha em Londrina</title>
+  <meta name="description" content="RR Delivery Pizzaria — pizzas no forno à lenha desde 2006, no Jardim Imagawa, Londrina. Borda grátis todos os dias. Monte seu pedido e envie pelo WhatsApp.">
+  <meta name="theme-color" content="#16100c">
+  <meta property="og:title" content="RR Delivery Pizzaria">
+  <meta property="og:description" content="Pizza no forno à lenha desde 2006. Borda grátis todos os dias. Peça pelo WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Intro -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__flame"><span></span><span></span><span></span></div>
+    <div class="intro__logo">RR</div>
+    <div class="intro__txt">acendendo o forno…</div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="nav" id="nav">
+    <a href="#topo" class="nav__brand" aria-label="RR Delivery Pizzaria — início">
+      <span class="nav__rr">RR</span>
+      <span class="nav__name">Delivery<small>Pizzaria</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#monte">Monte a sua</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sorteio">Sorteio</a>
+      <a href="#forno">Forno à lenha</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav__right">
+      <span class="status" id="status"><i></i><b>…</b></span>
+      <button class="cart-btn" id="cartBtn" aria-label="Abrir pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__text">
+        <p class="eyebrow reveal">Jardim Imagawa · Londrina · desde 2006</p>
+        <h1 class="hero__title reveal">
+          <span class="line">Pizza feita</span>
+          <span class="line">no <em>fogo</em> de</span>
+          <span class="line">verdade.</span>
+        </h1>
+        <p class="hero__sub reveal">Forno à lenha, <strong>borda grátis todos os dias</strong> e mais de 50 sabores. Monte sua pizza aqui e o pedido chega pronto no WhatsApp da RR.</p>
+        <div class="hero__cta reveal">
+          <a href="#monte" class="btn btn--fire magnetic">Montar minha pizza</a>
+          <a href="#" class="btn btn--ghost magnetic js-wa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.7-.4Z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+        <ul class="hero__badges reveal">
+          <li><span>🔥</span>Forno à lenha</li>
+          <li><span>🎁</span>Borda grátis</li>
+          <li><span>💳</span>Débito e crédito</li>
+        </ul>
+      </div>
+
+      <div class="hero__stage" id="heroStage">
+        <div class="floaters" id="floaters" aria-hidden="true"></div>
+        <div class="hero__board" aria-hidden="true"></div>
+        <svg class="hero__pizza" id="heroSvg" viewBox="-220 -220 440 440" role="img" aria-label="Pizza girando — toque para trocar o sabor">
+          <defs>
+            <clipPath id="wedgeClip"><path d="M0,0 L-76.5,-184.8 A200,200 0 0 1 76.5,-184.8Z"/></clipPath>
+          </defs>
+          <g class="spin">
+            <g id="heroPizza"></g>
+            <path class="hero__gap" d="M0,0 L-76.5,-184.8 A200,200 0 0 1 76.5,-184.8Z"/>
+            <g class="hero__strings">
+              <path d="M-6,-8 Q-9,-26 -5,-44"/><path d="M3,-14 Q7,-32 4,-50"/><path d="M-1,-30 Q-3,-48 1,-66"/>
+            </g>
+            <g class="hero__slice"><use href="#heroPizza" clip-path="url(#wedgeClip)"/></g>
+          </g>
+        </svg>
+        <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero__label">
+          <span class="hand">toque na pizza ↓</span>
+          <strong id="heroName">Portuguesa</strong>
+        </div>
+      </div>
+
+      <a href="#marquee" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- Faixa -->
+    <div class="marquee" id="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Borda grátis todos os dias</span><b>✦</b>
+        <span>10 sabores grande a R$ 61</span><b>✦</b>
+        <span>Forno à lenha</span><b>✦</b>
+        <span>Desde 2006</span><b>✦</b>
+        <span>Somente delivery</span><b>✦</b>
+        <span>Borda grátis todos os dias</span><b>✦</b>
+        <span>10 sabores grande a R$ 61</span><b>✦</b>
+        <span>Forno à lenha</span><b>✦</b>
+        <span>Desde 2006</span><b>✦</b>
+        <span>Somente delivery</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- MONTE SUA PIZZA -->
+    <section class="builder" id="monte">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pizza viva</p>
+        <h2>Veja sua pizza <em>nascer</em> na sua frente</h2>
+        <p>Escolha o sabor e acompanhe cada ingrediente caindo na massa. Quer dois sabores? Ative o meio a meio.</p>
+      </div>
+
+      <div class="builder__grid">
+        <div class="builder__stage reveal">
+          <div class="plate">
+            <svg class="builder__pizza" id="builderSvg" viewBox="-205 -205 410 410" role="img" aria-label="Pizza sendo montada"></svg>
+            <div class="steam steam--sm" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="half-tags" id="halfTags" hidden>
+              <span id="halfTagA">—</span><span id="halfTagB">—</span>
+            </div>
+          </div>
+          <ul class="ing-list" id="ingList" aria-label="Ingredientes"></ul>
+        </div>
+
+        <div class="builder__panel reveal">
+          <div class="pick">
+            <span class="pick__tier" id="pickTier">Tradicionais</span>
+            <h3 class="pick__name" id="pickName">Calabresa</h3>
+            <p class="pick__desc" id="pickDesc"></p>
+          </div>
+
+          <div class="ctrl">
+            <span class="ctrl__label">Tamanho</span>
+            <div class="seg" role="radiogroup" aria-label="Tamanho">
+              <button class="seg__btn is-on" data-size="grande" role="radio" aria-checked="true">Grande</button>
+              <button class="seg__btn" data-size="big" role="radio" aria-checked="false">Big</button>
+              <span class="seg__pill" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <label class="switch">
+              <input type="checkbox" id="halfToggle">
+              <span class="switch__track"><span class="switch__dot"></span></span>
+              <span>Meio a meio</span>
+            </label>
+            <div class="slots" id="slots" hidden>
+              <button class="slot is-on" data-slot="a"><small>1ª metade</small><b id="slotA">—</b></button>
+              <button class="slot" data-slot="b"><small>2ª metade</small><b id="slotB">escolha ↓</b></button>
+            </div>
+          </div>
+
+          <div class="picker">
+            <div class="picker__search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="search" id="pickSearch" placeholder="Buscar sabor ou ingrediente…" aria-label="Buscar sabor ou ingrediente">
+            </div>
+            <ul class="picker__list" id="pickList" role="listbox" aria-label="Sabores"></ul>
+          </div>
+
+          <div class="builder__buy">
+            <div class="price">
+              <small>Total</small>
+              <strong id="pickPrice">R$ 61,00</strong>
+              <span class="price__note" id="priceNote">+ borda grátis 🎁</span>
+            </div>
+            <button class="btn btn--fire magnetic" id="addBtn">Adicionar ao pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="menu" id="cardapio">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cardápio completo</p>
+        <h2>Bateu <em>vontade</em> de quê?</h2>
+        <p>Toque nos ingredientes que você quer e a gente filtra os sabores pra você.</p>
+      </div>
+
+      <div class="filters reveal" id="filters" role="tablist" aria-label="Categorias"></div>
+      <div class="cravings reveal" id="cravings" aria-label="Filtrar por ingrediente"></div>
+      <p class="menu__count" id="menuCount"></p>
+      <div class="cards" id="cards"></div>
+      <p class="menu__note">Preços de referência do cardápio impresso. Confirme valores e taxa de entrega pelo WhatsApp.</p>
+    </section>
+
+    <!-- SORTEIO -->
+    <section class="roulette" id="sorteio">
+      <div class="roulette__box reveal">
+        <p class="eyebrow">Não sabe o que pedir?</p>
+        <h2>Deixa a <em>roleta</em> escolher</h2>
+        <div class="slot-machine" id="slotMachine">
+          <div class="slot-machine__window"><ul id="reel"></ul></div>
+          <div class="slot-machine__light" aria-hidden="true"></div>
+        </div>
+        <p class="roulette__result" id="rouletteResult" aria-live="polite">&nbsp;</p>
+        <div class="roulette__btns">
+          <button class="btn btn--fire magnetic" id="spinBtn">🎰 Girar a roleta</button>
+          <button class="btn btn--ghost" id="rouletteTake" hidden>Quero essa!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORNO -->
+    <section class="oven" id="forno">
+      <div class="oven__visual reveal" aria-hidden="true">
+        <div class="oven__dome">
+          <div class="oven__mouth">
+            <div class="fire"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="logs"><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="oven__base"></div>
+      </div>
+      <div class="oven__text">
+        <p class="eyebrow reveal">O segredo</p>
+        <h2 class="reveal">Forno à lenha.<br><em>Sem atalho.</em></h2>
+        <p class="reveal">É o fogo da lenha que deixa a borda com aquelas pintinhas tostadas, a massa crocante por fora e macia por dentro e o queijo borbulhando. É assim na RR desde 2006.</p>
+        <div class="stats">
+          <div class="stat reveal"><strong data-count="years">0</strong><span>anos de forno aceso</span></div>
+          <div class="stat reveal"><strong data-count="flavors">0</strong><span>sabores no cardápio</span></div>
+          <div class="stat reveal"><strong>R$&nbsp;<span data-count="61">0</span></strong><span>10 sabores grande</span></div>
+          <div class="stat reveal"><strong>0,00</strong><span>borda recheada, todo dia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato">
+      <div class="contact__card reveal">
+        <p class="eyebrow">Somente delivery</p>
+        <h2>Bora pedir?</h2>
+        <ul class="contact__list">
+          <li><span>📍</span><div><b>Endereço</b><a id="addrLink" target="_blank" rel="noopener"></a></div></li>
+          <li><span>📞</span><div><b>Telefone</b><a id="phoneLink"></a></div></li>
+          <li><span>📅</span><div><b>Funcionamento</b><p id="daysText">Quarta a domingo.<br>Segunda e terça fechado, exceto feriados e vésperas.</p></div></li>
+          <li><span>💳</span><div><b>Pagamento</b><p>Aceitamos cartões de débito e crédito (Mastercard e Visa).</p></div></li>
+        </ul>
+        <a href="#" class="btn btn--fire btn--block js-wa">Fazer pedido no WhatsApp</a>
+      </div>
+      <div class="contact__map reveal">
+        <iframe id="mapFrame" title="Mapa — RR Delivery Pizzaria" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand"><span class="nav__rr">RR</span> Delivery Pizzaria</div>
+    <p>Forno à lenha desde 2006 · Jardim Imagawa, Londrina - PR</p>
+    <p class="footer__small">© <span id="year"></span> RR Delivery Pizzaria</p>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="#" class="wa-fab js-wa" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.7-.4Z"/></svg>
+  </a>
+
+  <!-- Pedido -->
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer" aria-label="Seu pedido" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Seu pedido</h3>
+      <button class="icon-btn" id="drawerClose" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="order" id="orderList"></ul>
+      <div class="order-empty" id="orderEmpty">
+        <div class="order-empty__pizza">🍕</div>
+        <p>Seu pedido está vazio.<br>Que tal montar uma pizza?</p>
+        <a href="#monte" class="btn btn--ghost" id="emptyGo">Montar pizza</a>
+      </div>
+
+      <form class="checkout" id="checkout" hidden>
+        <label>Borda
+          <select name="borda">
+            <option value="Com borda recheada (grátis)">Com borda recheada (grátis) 🎁</option>
+            <option value="Sem borda">Sem borda</option>
+          </select>
+        </label>
+        <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como te chamamos?"></label>
+        <label>Endereço de entrega<input name="endereco" required autocomplete="street-address" placeholder="Rua, número, bairro"></label>
+        <label>Complemento / referência<input name="ref" placeholder="Apto, bloco, ponto de referência"></label>
+        <label>Pagamento
+          <select name="pagamento" id="payment">
+            <option>Cartão de crédito</option>
+            <option>Cartão de débito</option>
+            <option>Dinheiro</option>
+          </select>
+        </label>
+        <label id="trocoWrap" hidden>Troco para quanto?<input name="troco" inputmode="decimal" placeholder="Ex.: 100"></label>
+        <label>Observações<textarea name="obs" rows="2" placeholder="Ex.: sem cebola, bem assada…"></textarea></label>
+      </form>
+    </div>
+    <div class="drawer__foot" id="drawerFoot" hidden>
+      <div class="drawer__total"><span>Total das pizzas</span><strong id="orderTotal">R$ 0,00</strong></div>
+      <p class="drawer__fine">Taxa de entrega confirmada pela pizzaria no WhatsApp.</p>
+      <button class="btn btn--wa btn--block" id="sendOrder">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm5.9 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.7-.4Z"/></svg>
+        Enviar pedido no WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/pizza.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
